@@ -14,8 +14,14 @@ export class TrackingService {
     // save location into db
     async saveLocation(userId: number, dto: CreateTrackingDto) {
         try {
-            const location = await this.prisma.location.create({
-                data: {
+            const location = await this.prisma.location.upsert({
+                where: { userId: userId },
+                update: {
+                    latitude: dto.latitude,
+                    longitude: dto.longitude,
+                    createdAt: new Date()
+                },
+                create: {
                     latitude: dto.latitude,
                     longitude: dto.longitude,
                     userId: userId

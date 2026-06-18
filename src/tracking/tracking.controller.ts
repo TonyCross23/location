@@ -21,6 +21,8 @@ export class TrackingController {
   async getHistory(@Req() req: any) {
      const userId = req.user.sub
 
-     return this.trackingService.getHistory(userId)
+     const result = await this.trackingService.getHistory(userId)
+
+    return result.history
   }
 }

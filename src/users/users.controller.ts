@@ -11,7 +11,7 @@ export class UsersController {
 
   @Get()
   @UseGuards(AuthGuard, RoleGuard)
-  @Roles('ADMIN')
+  @Roles('USER')
   async findAll() {
     return this.usersService.getAll()
   }

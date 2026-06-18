@@ -3466,15 +3466,15 @@ export namespace Prisma {
 
   export type LocationWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    userId?: number
     AND?: LocationWhereInput | LocationWhereInput[]
     OR?: LocationWhereInput[]
     NOT?: LocationWhereInput | LocationWhereInput[]
     latitude?: FloatFilter<"Location"> | number
     longitude?: FloatFilter<"Location"> | number
     createdAt?: DateTimeFilter<"Location"> | Date | string
-    userId?: IntFilter<"Location"> | number
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-  }, "id">
+  }, "id" | "userId">
 
   export type LocationOrderByWithAggregationInput = {
     id?: SortOrder
